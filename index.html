@@ -197,6 +197,16 @@
       margin-bottom: 20px;
       line-height: 1.6;
     }
+    .about-text p a {
+      color: #015bab;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .about-text p a:hover,
+    .about-text p a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
     .about-features {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -276,43 +286,82 @@
        GALERÍA
     ======================= */
     #galeria {
-      text-align: center;
+      scroll-margin-top: 110px;
     }
-    #galeria h2 {
-      margin-bottom: 20px;
+    .gallery-photos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(10px, 2vw, 20px);
+      padding: 0;
+      margin: 0;
+      list-style: none;
     }
-    .carousel-container {
-      position: relative;
-      max-width: 700px;
-      margin: auto;
-      overflow: hidden;
-      border-radius: 10px;
-      background-color: #eaeaea;
+    .gallery-photo {
+      display: block;
+      color: #234052;
+      text-decoration: none;
     }
-    .carousel-slide {
-      display: flex;
-      transition: transform 0.5s ease;
+    .gallery-photo img {
+      display: block;
       width: 100%;
-      height: 100%;
-    }
-    .carousel-slide img {
-      width: 100%;
-      flex-shrink: 0;
+      height: auto;
+      aspect-ratio: 4 / 3;
       object-fit: cover;
+      border-radius: 10px;
     }
-    .carousel-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background-color: rgba(0,0,0,0.5);
-      border: none;
-      color: white;
-      font-size: 24px;
-      padding: 8px;
+    .gallery-photo span {
+      display: block;
+      padding: 7px 2px 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .gallery-photo:hover span,
+    .gallery-photo:focus-visible span {
+      color: #015bab;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .gallery-viewer {
+      width: min(calc(100% - 24px), 880px);
+      max-height: calc(100dvh - 24px);
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: #fff;
+      color: #234052;
+    }
+    .gallery-viewer::backdrop {
+      background: rgb(17 30 39 / 0.72);
+    }
+    .gallery-viewer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+    }
+    .gallery-viewer-bar p {
+      margin: 0;
+      font-weight: 600;
+    }
+    .gallery-viewer-bar button {
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid #c9d7df;
+      border-radius: 8px;
+      background: #fff;
+      color: #015bab;
+      font: inherit;
       cursor: pointer;
     }
-    #prev { left: 10px; }
-    #next { right: 10px; }
+    .gallery-viewer img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 75dvh;
+      object-fit: contain;
+      background: #f2f5f6;
+    }
 
     /* =======================
        INSTAGRAM CAROUSEL
@@ -537,12 +586,12 @@
         gap: 30px;
         font-size: 1rem;
       }
-      .carousel-container {
-        aspect-ratio: 16 / 9;
-      }
     }
 
     @media (max-width: 600px) {
+      .gallery-photos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       #hero {
         font-size: 1.5rem;
         height: 260px;
@@ -663,7 +712,7 @@
         <div class="about-text">
           <p>En <strong>Aegis Clínica Dental</strong> nos apasiona devolverle la salud y la confianza a tu sonrisa. Ubicados estratégicamente en Pudahuel a pasos del Metro Barrancas, ofrecemos una atención odontológica integral, profesional y profundamente humana.</p>
           <p>Nuestro <a href="equipo.html">equipo de cirujanos dentistas y especialistas</a> ofrece <a href="ortodoncia.html">ortodoncia</a>, <a href="implantologia.html">implantes dentales</a>, <a href="endodoncia.html">tratamiento de conducto</a> y <a href="odontopediatria.html">atención dental infantil</a>. Conoce <a href="especialidades.html">todas nuestras especialidades</a>.</p>
-          
+
           <div class="about-features">
             <div class="feature-item">✔ Estacionamiento Gratuito</div>
             <div class="feature-item">✔ A pasos de Metro Barrancas</div>
@@ -697,20 +746,55 @@
     </section>
 
     <!-- 3. SECCIÓN GALERÍA -->
-    <section id="galeria" class="gallery">
-      <h2>Galería</h2>
-      <div class="carousel-container">
-        <div class="carousel-slide">
-          <img src="recursos/imagenes/Exterior.jpg" alt="Exterior Aegis" loading="lazy" />
-          <img src="recursos/imagenes/Recepcion.jpg" alt="Recepción Aegis" loading="lazy" />
-          <img src="recursos/imagenes/Sala_de_espera.jpg" alt="Sala de espera" loading="lazy" />
-          <img src="recursos/imagenes/Box1.jpg" alt="Box 1" loading="lazy" />
-          <img src="recursos/imagenes/Box2.jpg" alt="Box 2" loading="lazy" />
-          <img src="recursos/imagenes/Box3.jpg" alt="Box 3" loading="lazy" /> 
+    <section id="galeria" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Galería</h2>
+      <ul class="gallery-photos">
+        <li>
+          <a class="gallery-photo" href="recursos/imagenes/Exterior.jpg">
+            <img src="recursos/imagenes/Exterior.jpg" alt="" width="643" height="368" loading="lazy" decoding="async" />
+            <span>Exterior</span>
+          </a>
+        </li>
+        <li>
+          <a class="gallery-photo" href="recursos/imagenes/Recepcion.jpg">
+            <img src="recursos/imagenes/Recepcion.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async" />
+            <span>Recepción</span>
+          </a>
+        </li>
+        <li>
+          <a class="gallery-photo" href="recursos/imagenes/Sala_de_espera.jpg">
+            <img src="recursos/imagenes/Sala_de_espera.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async" />
+            <span>Sala de espera</span>
+          </a>
+        </li>
+        <li>
+          <a class="gallery-photo" href="recursos/imagenes/Box1.jpg">
+            <img src="recursos/imagenes/Box1.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async" />
+            <span>Box 1</span>
+          </a>
+        </li>
+        <li>
+          <a class="gallery-photo" href="recursos/imagenes/Box2.jpg">
+            <img src="recursos/imagenes/Box2.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async" />
+            <span>Box 2</span>
+          </a>
+        </li>
+        <li>
+          <a class="gallery-photo" href="recursos/imagenes/Box3.jpg">
+            <img src="recursos/imagenes/Box3.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async" />
+            <span>Box 3</span>
+          </a>
+        </li>
+      </ul>
+      <dialog class="gallery-viewer" aria-labelledby="gallery-caption">
+        <div class="gallery-viewer-bar">
+          <p id="gallery-caption">Exterior</p>
+          <form method="dialog">
+            <button autofocus>Cerrar</button>
+          </form>
         </div>
-        <button id="prev" class="carousel-btn" aria-label="Anterior">‹</button>
-        <button id="next" class="carousel-btn" aria-label="Siguiente">›</button>
-      </div>
+        <img src="recursos/imagenes/Exterior.jpg" alt="" loading="lazy" />
+      </dialog>
     </section>
 
     <!-- SECCIÓN INSTAGRAM -->
@@ -818,31 +902,19 @@
   <!-- Scripts principales unificados -->
   <script>
     document.addEventListener("DOMContentLoaded", function() {
-      // 1. Lógica del Carrusel Principal
-      const slide = document.querySelector('.carousel-slide');
-      if (slide) {
-        const images = slide.querySelectorAll('img');
-        const total = images.length;
-        let index = 0;
-
-        function updateSlide() {
-          slide.style.transform = `translateX(-${index * 100}%)`;
-        }
-
-        document.getElementById('next').addEventListener('click', () => {
-          index = (index + 1) % total;
-          updateSlide();
+      const galleryViewer = document.querySelector('.gallery-viewer');
+      if (typeof galleryViewer.showModal === 'function') {
+        const galleryCaption = galleryViewer.querySelector('#gallery-caption');
+        const galleryImage = galleryViewer.querySelector('img');
+        document.querySelectorAll('.gallery-photo').forEach(photo => {
+          photo.addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            galleryCaption.textContent = photo.querySelector('span').textContent;
+            galleryImage.src = photo.href;
+            galleryViewer.showModal();
+          });
         });
-
-        document.getElementById('prev').addEventListener('click', () => {
-          index = (index - 1 + total) % total;
-          updateSlide();
-        });
-
-        setInterval(() => {
-          index = (index + 1) % total;
-          updateSlide();
-        }, 5000);
       }
 
       // 2. Lógica del Carrusel de Instagram

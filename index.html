@@ -288,79 +288,72 @@
     #galeria {
       scroll-margin-top: 110px;
     }
-    .gallery-photos {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(10px, 2vw, 20px);
-      padding: 0;
-      margin: 0;
-      list-style: none;
+    #galeria h2 {
+      margin-bottom: 20px;
     }
-    .gallery-photo {
-      display: block;
-      color: #234052;
-      text-decoration: none;
+    .gallery-frame {
+      max-width: 700px;
+      margin: 0 auto;
     }
-    .gallery-photo img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: 10px;
-    }
-    .gallery-photo span {
-      display: block;
-      padding: 7px 2px 0;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .gallery-photo:hover span,
-    .gallery-photo:focus-visible span {
-      color: #015bab;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .gallery-viewer {
-      width: min(calc(100% - 24px), 880px);
-      max-height: calc(100dvh - 24px);
-      padding: 0;
-      border: 0;
-      border-radius: 12px;
-      background: #fff;
-      color: #234052;
-    }
-    .gallery-viewer::backdrop {
-      background: rgb(17 30 39 / 0.72);
-    }
-    .gallery-viewer-bar {
+    .gallery-track {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 8px 12px 8px 16px;
+      aspect-ratio: 4 / 3;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      border-radius: 10px;
+      background: #eaeaea;
     }
-    .gallery-viewer-bar p {
+    .gallery-track img {
+      display: block;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      scroll-snap-align: start;
+    }
+    .gallery-controls {
+      margin-top: 6px;
+      text-align: center;
+    }
+    .gallery-controls p {
       margin: 0;
-      font-weight: 600;
+      color: #455663;
+      font-size: 0.9rem;
     }
-    .gallery-viewer-bar button {
-      min-height: 44px;
-      padding: 8px 14px;
-      border: 1px solid #c9d7df;
-      border-radius: 8px;
-      background: #fff;
-      color: #015bab;
-      font: inherit;
+    .gallery-positions {
+      display: flex;
+      justify-content: center;
+    }
+    .gallery-positions button {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      place-items: center;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
       cursor: pointer;
     }
-    .gallery-viewer img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 75dvh;
-      object-fit: contain;
-      background: #f2f5f6;
+    .gallery-positions button::before {
+      content: '';
+      width: 9px;
+      height: 9px;
+      border-radius: 9px;
+      background: #778391;
+    }
+    .gallery-positions button[aria-current="true"]::before {
+      width: 20px;
+      background: #015bab;
+    }
+    .gallery-positions button:hover::before {
+      background: #015bab;
+    }
+    .gallery-track:focus-visible,
+    .gallery-positions button:focus-visible {
+      outline: 2px solid #015bab;
+      outline-offset: 2px;
     }
 
     /* =======================
@@ -586,12 +579,12 @@
         gap: 30px;
         font-size: 1rem;
       }
+      .gallery-track {
+        aspect-ratio: 16 / 9;
+      }
     }
 
     @media (max-width: 600px) {
-      .gallery-photos {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
       #hero {
         font-size: 1.5rem;
         height: 260px;
@@ -748,53 +741,27 @@
     <!-- 3. SECCIÓN GALERÍA -->
     <section id="galeria" aria-labelledby="gallery-title">
       <h2 id="gallery-title">Galería</h2>
-      <ul class="gallery-photos">
-        <li>
-          <a class="gallery-photo" href="recursos/imagenes/Exterior.jpg">
-            <img src="recursos/imagenes/Exterior.jpg" alt="" width="643" height="368" loading="lazy" decoding="async" />
-            <span>Exterior</span>
-          </a>
-        </li>
-        <li>
-          <a class="gallery-photo" href="recursos/imagenes/Recepcion.jpg">
-            <img src="recursos/imagenes/Recepcion.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async" />
-            <span>Recepción</span>
-          </a>
-        </li>
-        <li>
-          <a class="gallery-photo" href="recursos/imagenes/Sala_de_espera.jpg">
-            <img src="recursos/imagenes/Sala_de_espera.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async" />
-            <span>Sala de espera</span>
-          </a>
-        </li>
-        <li>
-          <a class="gallery-photo" href="recursos/imagenes/Box1.jpg">
-            <img src="recursos/imagenes/Box1.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async" />
-            <span>Box 1</span>
-          </a>
-        </li>
-        <li>
-          <a class="gallery-photo" href="recursos/imagenes/Box2.jpg">
-            <img src="recursos/imagenes/Box2.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async" />
-            <span>Box 2</span>
-          </a>
-        </li>
-        <li>
-          <a class="gallery-photo" href="recursos/imagenes/Box3.jpg">
-            <img src="recursos/imagenes/Box3.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async" />
-            <span>Box 3</span>
-          </a>
-        </li>
-      </ul>
-      <dialog class="gallery-viewer" aria-labelledby="gallery-caption">
-        <div class="gallery-viewer-bar">
-          <p id="gallery-caption">Exterior</p>
-          <form method="dialog">
-            <button autofocus>Cerrar</button>
-          </form>
+      <div class="gallery-frame">
+        <div class="gallery-track" id="gallery-track" role="group" aria-label="Fotos de la clínica" tabindex="0">
+          <img src="recursos/imagenes/Exterior.jpg" alt="Exterior" width="643" height="368" loading="lazy" decoding="async" />
+          <img src="recursos/imagenes/Recepcion.jpg" alt="Recepción" width="1600" height="1200" loading="lazy" decoding="async" />
+          <img src="recursos/imagenes/Sala_de_espera.jpg" alt="Sala de espera" width="1600" height="1200" loading="lazy" decoding="async" />
+          <img src="recursos/imagenes/Box1.jpg" alt="Box 1" width="1600" height="1200" loading="lazy" decoding="async" />
+          <img src="recursos/imagenes/Box2.jpg" alt="Box 2" width="1600" height="1200" loading="lazy" decoding="async" />
+          <img src="recursos/imagenes/Box3.jpg" alt="Box 3" width="1600" height="1200" loading="lazy" decoding="async" />
         </div>
-        <img src="recursos/imagenes/Exterior.jpg" alt="" loading="lazy" />
-      </dialog>
+        <div class="gallery-controls" hidden>
+          <div class="gallery-positions" role="group" aria-label="Elegir una foto">
+            <button type="button" aria-label="Mostrar foto: Exterior" aria-controls="gallery-track" aria-current="true"></button>
+            <button type="button" aria-label="Mostrar foto: Recepción" aria-controls="gallery-track"></button>
+            <button type="button" aria-label="Mostrar foto: Sala de espera" aria-controls="gallery-track"></button>
+            <button type="button" aria-label="Mostrar foto: Box 1" aria-controls="gallery-track"></button>
+            <button type="button" aria-label="Mostrar foto: Box 2" aria-controls="gallery-track"></button>
+            <button type="button" aria-label="Mostrar foto: Box 3" aria-controls="gallery-track"></button>
+          </div>
+          <p class="gallery-caption" aria-live="polite">Exterior</p>
+        </div>
+      </div>
     </section>
 
     <!-- SECCIÓN INSTAGRAM -->
@@ -902,20 +869,34 @@
   <!-- Scripts principales unificados -->
   <script>
     document.addEventListener("DOMContentLoaded", function() {
-      const galleryViewer = document.querySelector('.gallery-viewer');
-      if (typeof galleryViewer.showModal === 'function') {
-        const galleryCaption = galleryViewer.querySelector('#gallery-caption');
-        const galleryImage = galleryViewer.querySelector('img');
-        document.querySelectorAll('.gallery-photo').forEach(photo => {
-          photo.addEventListener('click', event => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            galleryCaption.textContent = photo.querySelector('span').textContent;
-            galleryImage.src = photo.href;
-            galleryViewer.showModal();
+      const galleryTrack = document.getElementById('gallery-track');
+      const galleryControls = document.querySelector('.gallery-controls');
+      const galleryPhotos = galleryTrack.querySelectorAll('img');
+      const galleryButtons = galleryControls.querySelectorAll('button');
+      const galleryCaption = galleryControls.querySelector('.gallery-caption');
+      let currentPhoto = 0;
+
+      galleryControls.hidden = false;
+      galleryButtons.forEach((button, index) => {
+        button.addEventListener('click', () => {
+          const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          galleryTrack.scrollTo({
+            left: index * galleryTrack.clientWidth,
+            behavior: reducedMotion ? 'instant' : 'smooth'
           });
         });
-      }
+      });
+
+      galleryTrack.addEventListener('scroll', () => {
+        const position = Math.round(galleryTrack.scrollLeft / galleryTrack.clientWidth);
+        const index = Math.max(0, Math.min(galleryPhotos.length - 1, position));
+        if (index === currentPhoto) return;
+
+        galleryButtons[currentPhoto].removeAttribute('aria-current');
+        galleryButtons[index].setAttribute('aria-current', 'true');
+        galleryCaption.textContent = galleryPhotos[index].alt;
+        currentPhoto = index;
+      }, { passive: true });
 
       // 2. Lógica del Carrusel de Instagram
       const instaContainer = document.getElementById('instagram-carousel');

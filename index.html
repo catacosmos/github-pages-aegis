@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Clínica dental en Pudahuel, a pasos del Metro Barrancas. Ortodoncia, implantes, endodoncia y atención dental infantil. Agenda una evaluación gratuita por WhatsApp." />
+  <meta name="description" content="Clínica dental en Pudahuel, a pasos del Metro Barrancas. Ortodoncia, implantes, endodoncia y atención dental infantil. Agenda por WhatsApp." />
   <meta name="author" content="Aegis Clínica Dental" />
   <meta name="robots" content="index, follow" />
   
@@ -356,63 +356,44 @@
       outline-offset: 2px;
     }
 
-    /* =======================
-       INSTAGRAM CAROUSEL
-    ======================= */
-    #instagram {
-      position: relative;
-      text-align: center;
-      padding: 60px 20px;
-      background: #f8f9fa;
-      max-width: none;
-    }
-    #instagram h2 {
-      margin-bottom: 24px;
-    }
-    .instagram-carousel-wrap {
-      max-width: 1100px;
-      margin: 0 auto;
-      position: relative;
-    }
-    .insta-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      border: none;
-      background: rgba(1,91,171,0.95);
-      color: white;
-      font-size: 22px;
-      cursor: pointer;
-      z-index: 50;
+    .directions-summary {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 20px;
+      max-width: 600px;
+      margin: 16px auto 0;
     }
-    .insta-nav:focus {
-      outline: 2px solid rgba(1,91,171,0.25);
-      outline-offset: 2px;
+    .directions-summary p {
+      margin: 0;
+      color: #455663;
     }
-    #insta-prev { left: -10px; }
-    #insta-next { right: -10px; }
-    #instagram-carousel {
+    .directions-summary a,
+    .instagram-links a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      color: #015bab;
+      font-weight: 600;
+      text-underline-offset: 3px;
+    }
+    #instagram {
+      padding-top: 30px;
+      padding-bottom: 30px;
+      text-align: center;
+    }
+    #instagram h2 {
+      margin-bottom: 8px;
+    }
+    .instagram-links {
       display: flex;
-      gap: 18px;
-      overflow-x: auto;
-      scroll-behavior: smooth;
-      padding: 8px 28px;
-      -webkit-overflow-scrolling: touch;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0 18px;
     }
-    #instagram-carousel::-webkit-scrollbar {
-      height: 8px;
-      display: none;
-    }
-    .instagram-media {
-      min-width: 320px;
-      max-width: 320px;
-      flex: 0 0 320px;
+    #ubicacion {
+      scroll-margin-top: 110px;
     }
 
     /* =======================
@@ -608,13 +589,6 @@
         margin-left: 0;
         padding: 0; 
       }
-      .instagram-media {
-        min-width: 260px;
-        max-width: 260px;
-        flex: 0 0 260px;
-      }
-      #insta-prev { left: 4px; }
-      #insta-next { right: 4px; }
     }
   </style>
   <link rel="stylesheet" href="reservas.css" />
@@ -682,13 +656,12 @@
         <a href="especialidades.html">Especialidades</a>
         <a href="equipo.html">Equipo</a>
       </nav>
-      <a href="https://wa.me/56984615838?text=Hola%2C%20quisiera%20agendar%20una%20evaluaci%C3%B3n%20gratuita%20dental.%20Les%20escribo%20desde%20su%20sitio%20web." target="_blank" rel="noopener" class="header-btn">
+      <a href="https://wa.me/56984615838?text=Hola%2C%20quisiera%20agendar%20una%20evaluaci%C3%B3n%20dental.%20Les%20escribo%20desde%20su%20sitio%20web." target="_blank" rel="noopener" class="header-btn">
         <img src="https://cdn-icons-png.flaticon.com/512/1384/1384055.png" alt="" width="18" />
         Agendar por WhatsApp
       </a>
     </div>
   </header>
-  <p class="booking-notice">Evaluación gratuita en todas las especialidades</p>
 
   <!-- Etiquetas HTML5 Semánticas para el contenido principal -->
   <main>
@@ -720,10 +693,10 @@
     </section>
 
     <section class="whatsapp-agendar">
-      <h2>Agenda tu evaluación gratuita por WhatsApp</h2>
-      <a href="https://wa.me/56984615838?text=Hola%2C%20quisiera%20agendar%20una%20evaluaci%C3%B3n%20gratuita%20dental.%20Les%20escribo%20desde%20su%20sitio%20web." target="_blank" rel="noopener" class="whatsapp-btn">
+      <h2>Agenda por WhatsApp</h2>
+      <a href="https://wa.me/56984615838?text=Hola%2C%20quisiera%20agendar%20una%20evaluaci%C3%B3n%20dental.%20Les%20escribo%20desde%20su%20sitio%20web." target="_blank" rel="noopener" class="whatsapp-btn">
         <img src="https://cdn-icons-png.flaticon.com/512/1384/1384055.png" alt="WhatsApp" />
-        Escríbenos aquí
+        Agendar por WhatsApp
       </a>
     </section>
 
@@ -736,6 +709,10 @@
         <tr><td>Sábado</td><td>09:00 - 17:00 hrs</td></tr>
         <tr><td>Domingo</td><td>10:00 - 13:30 hrs</td></tr>
       </table>
+      <div class="directions-summary">
+        <p>Av. Teniente Cruz 570, local 2, Pudahuel</p>
+        <a href="https://www.google.com/maps/place/Aegis+Cl%C3%ADnica+Dental+%F0%9F%A6%B7/@-33.4549101,-70.7420724,17z/data=!3m1!4b1!4m6!3m5!1s0x9662c379345f2b41:0x82fd931608201ab5!8m2!3d-33.4549101!4d-70.7394975!16s%2Fg%2F11glwckvkj" target="_blank" rel="noopener">Cómo llegar en Google Maps</a>
+      </div>
     </section>
 
     <!-- 3. SECCIÓN GALERÍA -->
@@ -764,23 +741,11 @@
       </div>
     </section>
 
-    <!-- SECCIÓN INSTAGRAM -->
     <section id="instagram">
-      <h2>Nuestras publicaciones más populares</h2>
-      <div class="instagram-carousel-wrap">
-        <button id="insta-prev" class="insta-nav" aria-label="Anterior">‹</button>
-        
-        <div id="instagram-carousel">
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DXNb1fllpVa/?img_index=1" data-instgrm-version="14"></blockquote>
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DWfhAJzgOm0/" data-instgrm-version="14"></blockquote>
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DJ0Wh8yMTiA/" data-instgrm-version="14"></blockquote>
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DUqMveMjf_0/" data-instgrm-version="14"></blockquote>
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DZdBowfoumU/" data-instgrm-version="14"></blockquote>
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DUl0vGjkiJg/" data-instgrm-version="14"></blockquote>
-          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DJ0WA2tMkT9/" data-instgrm-version="14"></blockquote>
-        </div>
-
-        <button id="insta-next" class="insta-nav" aria-label="Siguiente">›</button>
+      <h2>Aegis en Instagram</h2>
+      <div class="instagram-links">
+        <a href="https://www.instagram.com/p/DXNb1fllpVa/?img_index=1" target="_blank" rel="noopener">Ver publicación destacada</a>
+        <a href="https://www.instagram.com/aegisclinicadental/" target="_blank" rel="noopener">Visitar el perfil de Aegis</a>
       </div>
     </section>
 
@@ -863,9 +828,6 @@
     <p class="copyright">© 2026 Aegis Clínica Dental. Todos los derechos reservados.</p>
   </footer>
 
-  <!-- Script oficial de Instagram (se carga de forma asíncrona) -->
-  <script async src="//www.instagram.com/embed.js"></script>
-
   <!-- Scripts principales unificados -->
   <script>
     document.addEventListener("DOMContentLoaded", function() {
@@ -898,50 +860,7 @@
         currentPhoto = index;
       }, { passive: true });
 
-      // 2. Lógica del Carrusel de Instagram
-      const instaContainer = document.getElementById('instagram-carousel');
-      const btnNextInsta = document.getElementById('insta-next');
-      const btnPrevInsta = document.getElementById('insta-prev');
-
-      if (instaContainer && btnNextInsta && btnPrevInsta) {
-        function processInsta() {
-          try {
-            if (window.instgrm && window.instgrm.Embeds && typeof window.instgrm.Embeds.process === 'function') {
-              window.instgrm.Embeds.process();
-            }
-          } catch (e) { console.warn("Error cargando embeds de Instagram", e); }
-        }
-
-        window.addEventListener('load', () => {
-          processInsta();
-          setTimeout(processInsta, 800);
-          setTimeout(processInsta, 1600);
-        });
-
-        function scrollByWidth(direction = 1) {
-          const card = instaContainer.querySelector('.instagram-media') || instaContainer.firstElementChild;
-          const cardWidth = card ? card.getBoundingClientRect().width : 320;
-          const gap = 18; 
-          const distance = Math.round(cardWidth + gap);
-          instaContainer.scrollBy({ left: distance * direction, behavior: 'smooth' });
-        }
-
-        btnNextInsta.addEventListener('click', () => scrollByWidth(1));
-        btnPrevInsta.addEventListener('click', () => scrollByWidth(-1));
-
-        function updateArrowsVisibility() {
-          const canScrollLeft = instaContainer.scrollLeft > 5;
-          const canScrollRight = instaContainer.scrollWidth - instaContainer.clientWidth - instaContainer.scrollLeft > 5;
-          btnPrevInsta.style.opacity = canScrollLeft ? '1' : '0.35';
-          btnNextInsta.style.opacity = canScrollRight ? '1' : '0.35';
-        }
-
-        instaContainer.addEventListener('scroll', updateArrowsVisibility);
-        window.addEventListener('resize', updateArrowsVisibility);
-        setTimeout(updateArrowsVisibility, 400);
-      }
-
-      // 3. Animaciones al hacer scroll (Intersection Observer)
+      // Animaciones al hacer scroll
       const sections = document.querySelectorAll('section:not(#hero):not(#nosotros):not(#horarios):not(#galeria):not(#ubicacion)');
       const appearOptions = {
         threshold: 0.15,

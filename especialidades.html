@@ -130,12 +130,28 @@
     .service-img-wrap { width: 100%; height: 110px; overflow: hidden; }
     .service-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
 
-    .service-content { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
-    .service-card h3 { color: #015BAB; font-family: 'Poppins', sans-serif; font-size: 0.95rem; margin-bottom: 6px; }
-    .service-card p { color: #666; font-size: 0.75rem; margin-bottom: 12px; line-height: 1.3; }
-    .service-link { display: inline-block; background-color: #015BAB; color: white; padding: 6px 10px; border-radius: 5px; text-decoration: none; font-weight: 600; font-size: 0.75rem; }
-    .service-link:hover { background-color: #00B5AD; }
-    
+    .service-content { padding: 12px; flex: 1; }
+    .service-card h2 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: #015bab;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      margin: 0 0 6px;
+    }
+    .service-card h2::after {
+      content: '';
+      flex: 0 0 6px;
+      height: 6px;
+      border-top: 1.5px solid currentColor;
+      border-right: 1.5px solid currentColor;
+      transform: rotate(45deg);
+    }
+    .service-card p { color: #455663; font-size: 0.82rem; margin: 0; line-height: 1.4; }
+    .service-card:hover h2 { text-decoration: underline; text-underline-offset: 3px; }
+
     /* =======================
        FOOTER COMPACTO Y ESTÉTICO
     ======================= */
@@ -240,9 +256,8 @@
       .service-card { border-radius: 12px; box-shadow: 0 4px 10px rgb(0 0 0 / 0.08); }
       .service-img-wrap { height: 150px; }
       .service-content { padding: 20px; }
-      .service-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+      .service-card h2 { font-size: 1.1rem; margin-bottom: 10px; }
       .service-card p { font-size: 0.85rem; margin-bottom: 20px; }
-      .service-link { padding: 8px 16px; font-size: 0.9rem; border-radius: 6px; }
       
       /* Footer web en 4 columnas alineadas a la izquierda */
       footer { padding: 50px 20px; margin-top: 60px; }
@@ -264,7 +279,7 @@
   </style>
   <link rel="stylesheet" href="reservas.css" />
 </head>
-<body>
+<body class="compact-page">
   <header>
     <a href="./" class="logo-link"><img src="recursos/iconos/logo.png" alt="Logo Aegis" /></a>
     <div class="header-bottom-row">
@@ -273,13 +288,12 @@
         <a href="especialidades.html" class="active">Especialidades</a>
         <a href="equipo.html">Equipo</a>
       </nav>
-      <a href="https://wa.me/56984615838?text=Hola%2C%20quisiera%20agendar%20una%20evaluaci%C3%B3n%20gratuita%20dental.%20Les%20escribo%20desde%20su%20sitio%20web." target="_blank" rel="noopener" class="header-btn">
+      <a href="https://wa.me/56984615838?text=Hola%2C%20quisiera%20agendar%20una%20evaluaci%C3%B3n%20dental.%20Les%20escribo%20desde%20su%20sitio%20web." target="_blank" rel="noopener" class="header-btn">
         <img src="https://cdn-icons-png.flaticon.com/512/1384/1384055.png" alt="" width="18" />
         Agendar por WhatsApp
       </a>
     </div>
   </header>
-  <p class="booking-notice">Evaluación gratuita en todas las especialidades</p>
   
   <!-- Banner con imagen de fondo para el título -->
   <div class="page-hero">
@@ -288,77 +302,69 @@
 
   <main>
     <div class="services-grid">
-      <!-- 1. Cirugía Maxilofacial -->
-      <div class="service-card">
-        <div class="service-img-wrap"><img src="recursos/imagenes/maxilofacial.jpg" alt="Cirugía Maxilofacial" /></div>
+      <a class="service-card" href="cirugia-maxilofacial.html" aria-labelledby="card-cirugia-maxilofacial">
+        <div class="service-img-wrap"><img src="recursos/imagenes/maxilofacial.jpg" alt="" loading="lazy" /></div>
         <div class="service-content">
-          <div><h3>Maxilofacial</h3><p>Extracción experta de muelas del juicio y patologías complejas.</p></div>
-          <a href="cirugia-maxilofacial.html" class="service-link">Ver detalles</a>
+          <h2 id="card-cirugia-maxilofacial">Cirugía maxilofacial</h2>
+          <p>Muelas del juicio, mandíbula y evaluación quirúrgica.</p>
         </div>
-      </div>
+      </a>
 
-      <!-- 2. Odontopediatría -->
-      <div class="service-card">
-        <div class="service-img-wrap"><img src="recursos/imagenes/odontopediatria.jpg" alt="Odontopediatría" /></div>
+      <a class="service-card" href="odontopediatria.html" aria-labelledby="card-odontopediatria">
+        <div class="service-img-wrap"><img src="recursos/imagenes/odontopediatria.jpg" alt="" loading="lazy" /></div>
         <div class="service-content">
-          <div><h3>Odontopediatría</h3><p>Odontología infantil cercana, didáctica y libre de temores.</p></div>
-          <a href="odontopediatria.html" class="service-link">Ver detalles</a>
+          <h2 id="card-odontopediatria">Odontopediatría</h2>
+          <p>Controles y atención dental para niños y adolescentes.</p>
         </div>
-      </div>
+      </a>
 
-      <!-- 3. Ortodoncia -->
-      <div class="service-card">
-        <div class="service-img-wrap"><img src="recursos/imagenes/ortodoncia.jpg" alt="Ortodoncia" /></div>
+      <a class="service-card" href="ortodoncia.html" aria-labelledby="card-ortodoncia">
+        <div class="service-img-wrap"><img src="recursos/imagenes/ortodoncia.jpg" alt="" loading="lazy" /></div>
         <div class="service-content">
-          <div><h3>Ortodoncia</h3><p>Alinea tus dientes y mejora tu mordida con brackets o alineadores.</p></div>
-          <a href="ortodoncia.html" class="service-link">Ver detalles</a>
+          <h2 id="card-ortodoncia">Ortodoncia</h2>
+          <p>Brackets y alineadores transparentes.</p>
         </div>
-      </div>
+      </a>
 
-      <!-- 4. Endodoncia -->
-      <div class="service-card">
-        <div class="service-img-wrap"><img src="recursos/imagenes/endodoncia.jpg" alt="Endodoncia" /></div>
+      <a class="service-card" href="endodoncia.html" aria-labelledby="card-endodoncia">
+        <div class="service-img-wrap"><img src="recursos/imagenes/endodoncia.jpg" alt="" loading="lazy" /></div>
         <div class="service-content">
-          <div><h3>Endodoncia</h3><p>Tratamientos de conducto indoloros para salvar tus dientes.</p></div>
-          <a href="endodoncia.html" class="service-link">Ver detalles</a>
+          <h2 id="card-endodoncia">Endodoncia</h2>
+          <p>Evaluación para tratamiento de conducto.</p>
         </div>
-      </div>
+      </a>
 
-      <!-- 5. Periodoncia -->
-      <div class="service-card">
-        <div class="service-img-wrap"><img src="recursos/imagenes/periodoncia.jfif" alt="Periodoncia" /></div>
+      <a class="service-card" href="periodoncia.html" aria-labelledby="card-periodoncia">
+        <div class="service-img-wrap"><img src="recursos/imagenes/periodoncia.jfif" alt="" loading="lazy" /></div>
         <div class="service-content">
-          <div><h3>Periodoncia</h3><p>Cuidado especializado de las encías y salud periodontal.</p></div>
-          <a href="periodoncia.html" class="service-link">Ver detalles</a>
+          <h2 id="card-periodoncia">Periodoncia</h2>
+          <p>Atención de sangrado y otros problemas de encías.</p>
         </div>
-      </div>
+      </a>
 
-      <!-- 6. Implantología -->
-      <div class="service-card">
-        <div class="service-img-wrap"><img src="recursos/imagenes/implantologia.jfif" alt="Implantología" /></div>
+      <a class="service-card" href="implantologia.html" aria-labelledby="card-implantologia">
+        <div class="service-img-wrap"><img src="recursos/imagenes/implantologia.jfif" alt="" loading="lazy" /></div>
         <div class="service-content">
-          <div><h3>Implantología</h3><p>Recupera tus piezas dentales perdidas de forma fija y natural.</p></div>
-          <a href="implantologia.html" class="service-link">Ver detalles</a>
+          <h2 id="card-implantologia">Implantes dentales</h2>
+          <p>Evaluación y planificación de implantes.</p>
         </div>
-      </div>
+      </a>
 
-      <!-- 7. Estética Dental -->
-      <div class="service-card">
-        <div class="service-img-wrap"><img src="recursos/imagenes/estetica.jpg" alt="Estética Dental" /></div>
+      <a class="service-card" href="estetica.html" aria-labelledby="card-estetica">
+        <div class="service-img-wrap"><img src="recursos/imagenes/estetica.jpg" alt="" loading="lazy" /></div>
         <div class="service-content">
-          <div><h3>Estética Dental</h3><p>Blanqueamiento y aplicación segura de joyas o cristales dentales.</p></div>
-          <a href="estetica.html" class="service-link">Ver detalles</a>
+          <h2 id="card-estetica">Estética dental</h2>
+          <p>Blanqueamiento y joyería dental.</p>
         </div>
-      </div>
+      </a>
 
-      <!-- 8. Estética Facial (Botox) -->
-      <div class="service-card">
-        <div class="service-img-wrap"><img src="recursos/imagenes/botox.jfif" alt="Estética Facial" /></div>
+      <a class="service-card" href="botox.html" aria-labelledby="card-botox">
+        <div class="service-img-wrap"><img src="recursos/imagenes/botox.jfif" alt="" loading="lazy" /></div>
         <div class="service-content">
-          <div><h3>Estética Facial</h3><p>Toxina botulínica en frente, entrecejo y patas de gallo.</p></div>
-          <a href="botox.html" class="service-link">Ver detalles</a>
+          <h2 id="card-botox">Estética facial</h2>
+          <p>Consulta por toxina botulínica y líneas de expresión.</p>
         </div>
-      </div>
+      </a>
     </div>
   </main>
 

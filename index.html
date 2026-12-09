@@ -361,36 +361,123 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 4px 20px;
+      gap: 12px 20px;
       max-width: 600px;
       margin: 16px auto 0;
+      padding: 14px 16px;
+      border: 1px solid #dce8f0;
+      border-radius: 12px;
+      background: #f0f7fb;
     }
     .directions-summary p {
       margin: 0;
-      color: #455663;
-    }
-    .directions-summary a,
-    .instagram-links a {
-      display: inline-flex;
-      min-height: 44px;
-      align-items: center;
-      color: #015bab;
+      color: #234052;
       font-weight: 600;
-      text-underline-offset: 3px;
+    }
+    .directions-button,
+    .instagram-follow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 15px;
+      border-radius: 9px;
+      background: #015bab;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .directions-button:hover,
+    .instagram-follow:hover {
+      background: #084879;
     }
     #instagram {
-      padding-top: 30px;
-      padding-bottom: 30px;
-      text-align: center;
+      max-width: 1120px;
+      padding-top: 32px;
+      padding-bottom: 40px;
     }
-    #instagram h2 {
-      margin-bottom: 8px;
+    .instagram-showcase {
+      padding: clamp(16px, 3vw, 28px);
+      border: 1px solid #ecdfe8;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fff6f1, #faf6fc 56%, #f0f6ff);
     }
-    .instagram-links {
+    .instagram-heading {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
-      gap: 0 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      margin-bottom: 20px;
+    }
+    .instagram-heading h2 {
+      margin: 3px 0 0;
+      color: #283c50;
+      text-align: left;
+      font-size: clamp(1.15rem, 2.8vw, 1.7rem);
+    }
+    .instagram-handle {
+      color: #78506a;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .instagram-follow {
+      background: #833c68;
+    }
+    .instagram-follow:hover {
+      background: #6a2c52;
+    }
+    .instagram-posts {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(min(86%, 290px), 1fr);
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 0 0 8px;
+      margin: 0;
+      list-style: none;
+    }
+    .instagram-post {
+      display: flex;
+      flex-direction: column;
+      scroll-snap-align: start;
+      overflow: hidden;
+      border: 1px solid #eadfe7;
+      border-radius: 13px;
+      background: #fff;
+    }
+    .instagram-post iframe {
+      display: block;
+      width: 100%;
+      height: 365px;
+      border: 0;
+      background: #fff;
+    }
+    .instagram-post a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-top: 1px solid #f0e7ed;
+      color: #693550;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .instagram-post a:hover {
+      background: #faf2f7;
+    }
+    .instagram-post a span {
+      margin-left: 8px;
+    }
+    .directions-button:focus-visible,
+    .instagram-follow:focus-visible,
+    .instagram-post a:focus-visible,
+    .instagram-posts:focus-visible {
+      outline: 2px solid #015bab;
+      outline-offset: -2px;
     }
     #ubicacion {
       scroll-margin-top: 110px;
@@ -711,7 +798,7 @@
       </table>
       <div class="directions-summary">
         <p>Av. Teniente Cruz 570, local 2, Pudahuel</p>
-        <a href="https://www.google.com/maps/place/Aegis+Cl%C3%ADnica+Dental+%F0%9F%A6%B7/@-33.4549101,-70.7420724,17z/data=!3m1!4b1!4m6!3m5!1s0x9662c379345f2b41:0x82fd931608201ab5!8m2!3d-33.4549101!4d-70.7394975!16s%2Fg%2F11glwckvkj" target="_blank" rel="noopener">Cómo llegar en Google Maps</a>
+        <a class="directions-button" href="https://www.google.com/maps/place/Aegis+Cl%C3%ADnica+Dental+%F0%9F%A6%B7/@-33.4549101,-70.7420724,17z/data=!3m1!4b1!4m6!3m5!1s0x9662c379345f2b41:0x82fd931608201ab5!8m2!3d-33.4549101!4d-70.7394975!16s%2Fg%2F11glwckvkj" target="_blank" rel="noopener">Cómo llegar en Maps</a>
       </div>
     </section>
 
@@ -741,11 +828,29 @@
       </div>
     </section>
 
-    <section id="instagram">
-      <h2>Aegis en Instagram</h2>
-      <div class="instagram-links">
-        <a href="https://www.instagram.com/p/DXNb1fllpVa/?img_index=1" target="_blank" rel="noopener">Ver publicación destacada</a>
-        <a href="https://www.instagram.com/aegisclinicadental/" target="_blank" rel="noopener">Visitar el perfil de Aegis</a>
+    <section id="instagram" aria-labelledby="instagram-title">
+      <div class="instagram-showcase">
+        <div class="instagram-heading">
+          <div>
+            <span class="instagram-handle">@aegisclinicadental</span>
+            <h2 id="instagram-title">Publicaciones populares</h2>
+          </div>
+          <a class="instagram-follow" href="https://www.instagram.com/aegisclinicadental/" target="_blank" rel="noopener">Seguir a Aegis en Instagram</a>
+        </div>
+        <ul class="instagram-posts" aria-label="Publicaciones de Instagram" tabindex="0">
+          <li class="instagram-post">
+            <iframe src="https://www.instagram.com/p/DXNb1fllpVa/embed/" title="Publicación de Aegis Clínica Dental" loading="lazy"></iframe>
+            <a href="https://www.instagram.com/p/DXNb1fllpVa/?img_index=1" target="_blank" rel="noopener" aria-label="Ver la primera publicación en Instagram">Ver en Instagram <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="instagram-post">
+            <iframe src="https://www.instagram.com/p/DWfhAJzgOm0/embed/" title="Video de Aegis Clínica Dental" loading="lazy"></iframe>
+            <a href="https://www.instagram.com/p/DWfhAJzgOm0/" target="_blank" rel="noopener" aria-label="Ver la segunda publicación en Instagram">Ver en Instagram <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="instagram-post">
+            <iframe src="https://www.instagram.com/p/DJ0Wh8yMTiA/embed/" title="Publicación de la clínica en Instagram" loading="lazy"></iframe>
+            <a href="https://www.instagram.com/p/DJ0Wh8yMTiA/" target="_blank" rel="noopener" aria-label="Ver la tercera publicación en Instagram">Ver en Instagram <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
       </div>
     </section>
 

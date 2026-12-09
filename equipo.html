@@ -150,6 +150,17 @@
       box-shadow: 0 8px 20px rgb(0 0 0 / 0.15);
     }
 
+    .dentist-card .team-specialty-link {
+      margin-top: 8px;
+      color: #015bab;
+      font-weight: 600;
+    }
+    .dentist-card:hover .team-specialty-link,
+    .dentist-card:focus-visible .team-specialty-link {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     /* Fotografía en formato ovalado */
     .dentist-card img {
       width: 100px;
@@ -344,7 +355,7 @@
   </style>
   <link rel="stylesheet" href="reservas.css" />
 </head>
-<body>
+<body class="compact-page">
 
   <header>
     <a href="./" class="logo-link">
@@ -356,13 +367,12 @@
         <a href="especialidades.html">Especialidades</a>
         <a href="equipo.html" class="active">Equipo</a>
       </nav>
-      <a href="https://wa.me/56984615838?text=Hola%2C%20quisiera%20agendar%20una%20evaluaci%C3%B3n%20gratuita%20dental.%20Les%20escribo%20desde%20su%20sitio%20web." target="_blank" rel="noopener" class="header-btn">
+      <a href="https://wa.me/56984615838?text=Hola%2C%20quisiera%20agendar%20una%20evaluaci%C3%B3n%20dental.%20Les%20escribo%20desde%20su%20sitio%20web." target="_blank" rel="noopener" class="header-btn">
         <img src="https://cdn-icons-png.flaticon.com/512/1384/1384055.png" alt="" width="18" />
         Agendar por WhatsApp
       </a>
     </div>
   </header>
-  <p class="booking-notice">Evaluación gratuita en todas las especialidades</p>
 
   <!-- Banner con imagen de fondo para el título -->
   <div class="page-hero">
@@ -380,6 +390,7 @@
         <p>Cirujano dentista - UChile</p>
         <br>
         <p>Cirujano maxilofacial - Universidad del Desarrollo</p>
+        <p class="team-specialty-link">Ver especialidad</p>
       </a>
       
       <a href="odontopediatria.html" class="dentist-card">
@@ -393,6 +404,7 @@
         <p>Cirujana dentista - UNAB</p>
         <br>
         <p>Ortodoncista - Universidad Católica de Uruguay</p>
+        <p class="team-specialty-link">Ver especialidad</p>
       </a>
 
       <a href="endodoncia.html" class="dentist-card">
@@ -401,6 +413,7 @@
         <p>Cirujano dentista - UChile</p>
         <br>
         <p>Endodoncista - Pontificia Universidad Católica de Chile</p>
+        <p class="team-specialty-link">Ver especialidad</p>
       </a>
 
       <a href="periodoncia.html" class="dentist-card">
@@ -409,6 +422,7 @@
         <p>Cirujana dentista - UChile</p>
         <br>
         <p>Periodoncista - Universidad de los Andes</p>
+        <p class="team-specialty-link">Ver especialidad</p>
       </a>
 
       <a href="implantologia.html" class="dentist-card">
@@ -417,6 +431,7 @@
         <p>Cirujano dentista - UChile</p>
         <br>
         <p>Implantólogo dental - Universidad Autónoma de Chile</p>
+        <p class="team-specialty-link">Ver especialidad</p>
       </a>
 
     </div>

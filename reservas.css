@@ -20,13 +20,60 @@
   height: 18px;
 }
 
-.booking-notice {
-  margin: 0;
-  padding: 10px 16px;
-  background: #edf8f3;
-  color: #15533b;
+.specialty-content .specialty-intro {
+  max-width: 64ch;
+  margin-top: 0;
+  line-height: 1.6;
+}
+
+.specialty-content h2 {
+  margin-top: 28px;
+}
+
+.specialty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-bottom: 24px;
+}
+
+.specialty-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #015bab;
+  text-underline-offset: 3px;
+}
+
+.specialty-actions .specialty-booking {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #087640;
+  color: #fff;
   font-weight: 600;
-  text-align: center;
+  text-decoration: none;
+}
+
+.specialty-actions .specialty-booking:hover {
+  background: #065a32;
+}
+
+.specialty-content .specialty-list,
+.specialty-content .specialty-credentials {
+  line-height: 1.5;
+}
+
+.specialty-content .specialty-credentials {
+  margin: 0 0 8px;
+}
+
+.specialty-content .specialty-credentials li {
+  margin-bottom: 4px;
+}
+
+.specialty-content .specialty-post {
+  margin-top: 20px;
 }
 
 @media (max-width: 768px) {
@@ -69,5 +116,15 @@
 
   header .header-btn {
     grid-area: 1 / 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .compact-page .page-hero {
+    height: auto;
+    min-height: 112px;
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    font-size: clamp(1.22rem, 5vw, 1.65rem);
   }
 }

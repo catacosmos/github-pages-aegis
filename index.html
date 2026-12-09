@@ -197,6 +197,16 @@
       margin-bottom: 20px;
       line-height: 1.6;
     }
+    .about-text p a {
+      color: #015bab;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .about-text p a:hover,
+    .about-text p a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
     .about-features {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -276,43 +286,75 @@
        GALERÍA
     ======================= */
     #galeria {
-      text-align: center;
+      scroll-margin-top: 110px;
     }
     #galeria h2 {
       margin-bottom: 20px;
     }
-    .carousel-container {
-      position: relative;
+    .gallery-frame {
       max-width: 700px;
-      margin: auto;
-      overflow: hidden;
-      border-radius: 10px;
-      background-color: #eaeaea;
+      margin: 0 auto;
     }
-    .carousel-slide {
+    .gallery-track {
       display: flex;
-      transition: transform 0.5s ease;
+      aspect-ratio: 4 / 3;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      border-radius: 10px;
+      background: #eaeaea;
+    }
+    .gallery-track img {
+      display: block;
+      flex: 0 0 100%;
       width: 100%;
       height: 100%;
-    }
-    .carousel-slide img {
-      width: 100%;
-      flex-shrink: 0;
       object-fit: cover;
+      scroll-snap-align: start;
     }
-    .carousel-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background-color: rgba(0,0,0,0.5);
-      border: none;
-      color: white;
-      font-size: 24px;
-      padding: 8px;
+    .gallery-controls {
+      margin-top: 6px;
+      text-align: center;
+    }
+    .gallery-controls p {
+      margin: 0;
+      color: #455663;
+      font-size: 0.9rem;
+    }
+    .gallery-positions {
+      display: flex;
+      justify-content: center;
+    }
+    .gallery-positions button {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      place-items: center;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
       cursor: pointer;
     }
-    #prev { left: 10px; }
-    #next { right: 10px; }
+    .gallery-positions button::before {
+      content: '';
+      width: 9px;
+      height: 9px;
+      border-radius: 9px;
+      background: #778391;
+    }
+    .gallery-positions button[aria-current="true"]::before {
+      width: 20px;
+      background: #015bab;
+    }
+    .gallery-positions button:hover::before {
+      background: #015bab;
+    }
+    .gallery-track:focus-visible,
+    .gallery-positions button:focus-visible {
+      outline: 2px solid #015bab;
+      outline-offset: 2px;
+    }
 
     /* =======================
        INSTAGRAM CAROUSEL
@@ -537,7 +579,7 @@
         gap: 30px;
         font-size: 1rem;
       }
-      .carousel-container {
+      .gallery-track {
         aspect-ratio: 16 / 9;
       }
     }
@@ -663,7 +705,7 @@
         <div class="about-text">
           <p>En <strong>Aegis Clínica Dental</strong> nos apasiona devolverle la salud y la confianza a tu sonrisa. Ubicados estratégicamente en Pudahuel a pasos del Metro Barrancas, ofrecemos una atención odontológica integral, profesional y profundamente humana.</p>
           <p>Nuestro <a href="equipo.html">equipo de cirujanos dentistas y especialistas</a> ofrece <a href="ortodoncia.html">ortodoncia</a>, <a href="implantologia.html">implantes dentales</a>, <a href="endodoncia.html">tratamiento de conducto</a> y <a href="odontopediatria.html">atención dental infantil</a>. Conoce <a href="especialidades.html">todas nuestras especialidades</a>.</p>
-          
+
           <div class="about-features">
             <div class="feature-item">✔ Estacionamiento Gratuito</div>
             <div class="feature-item">✔ A pasos de Metro Barrancas</div>
@@ -697,19 +739,28 @@
     </section>
 
     <!-- 3. SECCIÓN GALERÍA -->
-    <section id="galeria" class="gallery">
-      <h2>Galería</h2>
-      <div class="carousel-container">
-        <div class="carousel-slide">
-          <img src="recursos/imagenes/Exterior.jpg" alt="Exterior Aegis" loading="lazy" />
-          <img src="recursos/imagenes/Recepcion.jpg" alt="Recepción Aegis" loading="lazy" />
-          <img src="recursos/imagenes/Sala_de_espera.jpg" alt="Sala de espera" loading="lazy" />
-          <img src="recursos/imagenes/Box1.jpg" alt="Box 1" loading="lazy" />
-          <img src="recursos/imagenes/Box2.jpg" alt="Box 2" loading="lazy" />
-          <img src="recursos/imagenes/Box3.jpg" alt="Box 3" loading="lazy" /> 
+    <section id="galeria" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Galería</h2>
+      <div class="gallery-frame">
+        <div class="gallery-track" id="gallery-track" role="group" aria-label="Fotos de la clínica" tabindex="0">
+          <img src="recursos/imagenes/Exterior.jpg" alt="Exterior" width="643" height="368" loading="lazy" decoding="async" />
+          <img src="recursos/imagenes/Recepcion.jpg" alt="Recepción" width="1600" height="1200" loading="lazy" decoding="async" />
+          <img src="recursos/imagenes/Sala_de_espera.jpg" alt="Sala de espera" width="1600" height="1200" loading="lazy" decoding="async" />
+          <img src="recursos/imagenes/Box1.jpg" alt="Box 1" width="1600" height="1200" loading="lazy" decoding="async" />
+          <img src="recursos/imagenes/Box2.jpg" alt="Box 2" width="1600" height="1200" loading="lazy" decoding="async" />
+          <img src="recursos/imagenes/Box3.jpg" alt="Box 3" width="1600" height="1200" loading="lazy" decoding="async" />
         </div>
-        <button id="prev" class="carousel-btn" aria-label="Anterior">‹</button>
-        <button id="next" class="carousel-btn" aria-label="Siguiente">›</button>
+        <div class="gallery-controls" hidden>
+          <div class="gallery-positions" role="group" aria-label="Elegir una foto">
+            <button type="button" aria-label="Mostrar foto: Exterior" aria-controls="gallery-track" aria-current="true"></button>
+            <button type="button" aria-label="Mostrar foto: Recepción" aria-controls="gallery-track"></button>
+            <button type="button" aria-label="Mostrar foto: Sala de espera" aria-controls="gallery-track"></button>
+            <button type="button" aria-label="Mostrar foto: Box 1" aria-controls="gallery-track"></button>
+            <button type="button" aria-label="Mostrar foto: Box 2" aria-controls="gallery-track"></button>
+            <button type="button" aria-label="Mostrar foto: Box 3" aria-controls="gallery-track"></button>
+          </div>
+          <p class="gallery-caption" aria-live="polite">Exterior</p>
+        </div>
       </div>
     </section>
 
@@ -818,32 +869,34 @@
   <!-- Scripts principales unificados -->
   <script>
     document.addEventListener("DOMContentLoaded", function() {
-      // 1. Lógica del Carrusel Principal
-      const slide = document.querySelector('.carousel-slide');
-      if (slide) {
-        const images = slide.querySelectorAll('img');
-        const total = images.length;
-        let index = 0;
+      const galleryTrack = document.getElementById('gallery-track');
+      const galleryControls = document.querySelector('.gallery-controls');
+      const galleryPhotos = galleryTrack.querySelectorAll('img');
+      const galleryButtons = galleryControls.querySelectorAll('button');
+      const galleryCaption = galleryControls.querySelector('.gallery-caption');
+      let currentPhoto = 0;
 
-        function updateSlide() {
-          slide.style.transform = `translateX(-${index * 100}%)`;
-        }
-
-        document.getElementById('next').addEventListener('click', () => {
-          index = (index + 1) % total;
-          updateSlide();
+      galleryControls.hidden = false;
+      galleryButtons.forEach((button, index) => {
+        button.addEventListener('click', () => {
+          const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          galleryTrack.scrollTo({
+            left: index * galleryTrack.clientWidth,
+            behavior: reducedMotion ? 'instant' : 'smooth'
+          });
         });
+      });
 
-        document.getElementById('prev').addEventListener('click', () => {
-          index = (index - 1 + total) % total;
-          updateSlide();
-        });
+      galleryTrack.addEventListener('scroll', () => {
+        const position = Math.round(galleryTrack.scrollLeft / galleryTrack.clientWidth);
+        const index = Math.max(0, Math.min(galleryPhotos.length - 1, position));
+        if (index === currentPhoto) return;
 
-        setInterval(() => {
-          index = (index + 1) % total;
-          updateSlide();
-        }, 5000);
-      }
+        galleryButtons[currentPhoto].removeAttribute('aria-current');
+        galleryButtons[index].setAttribute('aria-current', 'true');
+        galleryCaption.textContent = galleryPhotos[index].alt;
+        currentPhoto = index;
+      }, { passive: true });
 
       // 2. Lógica del Carrusel de Instagram
       const instaContainer = document.getElementById('instagram-carousel');

@@ -166,30 +166,52 @@
       margin: 0;
     }
 
-    /* Sección del post de Instagram */
+    .specialty-content .specialty-actions .specialty-booking {
+      background: #35c875;
+      color: #103822;
+    }
+    .specialty-content .specialty-actions .specialty-booking:hover {
+      background: #27b868;
+    }
+    .specialty-actions .facial-location {
+      padding: 8px 16px;
+      border: 1px solid #bdd9ed;
+      border-radius: 8px;
+      background: #eef6fc;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .specialty-actions .facial-location:hover {
+      background: #e1effa;
+    }
+
     .instagram-post-section {
-      margin-top: 35px;
-      background: #f8f9fa;
-      padding: 25px 15px;
+      max-width: 410px;
+      margin: 24px auto 0;
+      overflow: hidden;
+      border: 1px solid #dce8f0;
       border-radius: 12px;
-      border-left: 5px solid #00B5AD;
-      text-align: center;
+      background: #fff;
     }
-    .instagram-post-section h3 {
-      color: #015BAB;
-      font-family: 'Poppins', sans-serif;
-      margin-top: 0;
-      margin-bottom: 8px;
-      font-size: 1.2rem;
+    .instagram-post-section iframe {
+      display: block;
+      width: 100%;
+      height: clamp(375px, 105vw, 480px);
+      border: 0;
     }
-    .instagram-post-section p {
-      font-size: 0.9rem;
-      color: #666;
-      margin-bottom: 15px;
+    .instagram-post-section a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-top: 1px solid #dce8f0;
+      color: #015bab;
+      font-weight: 600;
+      text-decoration: none;
     }
-    .post-wrapper {
-      max-width: 400px;
-      margin: 0 auto 15px auto;
+    .instagram-post-section a:hover {
+      background: #eef6fc;
     }
 
     /* Caja punteada con fondo celeste para el CTA final */
@@ -411,17 +433,18 @@
     <p class="specialty-intro">Si quieres consultar por líneas de expresión en la frente, el entrecejo o alrededor de los ojos, puedes conversar con el equipo sobre el tratamiento y qué esperar.</p>
     <div class="specialty-actions">
       <a href="https://wa.me/56984615838?text=Hola%2C%20quisiera%20agendar%20una%20evaluaci%C3%B3n%20de%20est%C3%A9tica%20facial.%20Les%20escribo%20desde%20su%20sitio%20web." target="_blank" rel="noopener" class="specialty-booking">Agendar por WhatsApp</a>
-      <a href="./#ubicacion">Cómo llegar</a>
+      <a href="./#ubicacion" class="facial-location">Ver ubicación</a>
     </div>
 
-    <h2>Qué conversar en la consulta</h2>
+    <h2>¿Qué revisamos en la consulta?</h2>
     <ul class="specialty-list">
       <li>Evaluación de las zonas que te interesa tratar.</li>
       <li>Orientación sobre el procedimiento y los cuidados posteriores.</li>
     </ul>
-
-
-    <p class="specialty-post"><a href="https://www.instagram.com/p/DCpqgjBA-ek/?img_index=3" target="_blank" rel="noopener">Ver una publicación de la clínica en Instagram</a></p>
+    <div class="instagram-post-section">
+      <iframe src="https://www.instagram.com/p/DCpqgjBA-ek/embed/" title="Publicación de Aegis sobre estética facial" loading="lazy"></iframe>
+      <a href="https://www.instagram.com/p/DCpqgjBA-ek/?img_index=3" target="_blank" rel="noopener">Ver en Instagram</a>
+    </div>
   </main>
 
   <footer id="contacto">

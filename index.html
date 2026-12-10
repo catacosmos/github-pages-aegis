@@ -514,78 +514,6 @@
     }
 
     /* =======================
-       FOOTER COMPACTO (MÓVIL)
-    ======================= */
-    footer {
-      background-color: #f2f2f2;
-      color: #333;
-      padding: 30px 15px 20px 15px;
-      font-family: 'Inter', sans-serif;
-    }
-    .footer-container {
-      width: 100%;
-      padding: 0 10px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 15px;
-      max-width: 1200px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .footer-column {
-      margin-bottom: 10px;
-    }
-    .footer-column h4 {
-      color: #015BAB;
-      font-family: 'Poppins', sans-serif;
-      margin-bottom: 6px;
-      font-size: 0.95rem;
-      text-align: center;
-    }
-    .footer-column img.logo {
-      max-width: 110px;
-      margin: 0 auto 5px auto;
-      display: block;
-    }
-    .footer-column p {
-      margin: 6px 0;
-      font-size: 0.82rem;
-      line-height: 1.4;
-    }
-    .footer-column a {
-      color: #333;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .footer-column a:hover { color: #015BAB; }
-    .footer-column img.icon {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-    .social-icons {
-      margin-top: 10px;
-      display: flex; 
-      justify-content: center; 
-      gap: 10px;
-    }
-    .social-icons img { width: 26px; height: 26px; }
-    hr {
-      margin: 20px auto 15px;
-      max-width: 1000px;
-      border: none;
-      border-top: 1px solid #ddd;
-    }
-    .copyright {
-      text-align: center;
-      font-size: 0.75rem;
-      color: #777;
-    }
-
-    /* =======================
        VERSIÓN WEB / COMPUTADOR (min-width: 769px)
     ======================= */
     @media (min-width: 769px) {
@@ -613,23 +541,6 @@
         font-size: 2.8rem;
         height: 400px;
       }
-      
-      /* Footer web en 4 columnas */
-      footer { padding: 50px 20px; }
-      .footer-container {
-        grid-template-columns: 1fr 1.8fr 1.2fr 1fr;
-        text-align: left;
-        padding: 0 40px;
-        gap: 30px;
-      }
-      .footer-column h4 { text-align: left; font-size: 1.1rem; margin-bottom: 15px; }
-      .footer-column img.logo { max-width: 140px; margin: 10px 0 0 0; }
-      .footer-column p { font-size: 0.95rem; margin: 12px 0; }
-      .footer-column a { justify-content: flex-start; }
-      .footer-column img.icon { width: 18px; height: 18px; }
-      .social-icons { justify-content: flex-start; }
-      .social-icons img { width: 32px; height: 32px; }
-      .copyright { font-size: 0.9em; }
     }
 
     @media (max-width: 768px) {
@@ -876,7 +787,7 @@
   </main>
 
   <!-- 5. SECCIÓN CONTACTO (FOOTER) -->
-  <footer id="contacto">
+  <footer id="contacto" class="site-footer">
     <div class="footer-container">
       <div class="footer-column">
         <img src="recursos/iconos/logo.png" alt="Logo Aegis Clínica Dental" class="logo" />

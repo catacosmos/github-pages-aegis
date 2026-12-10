@@ -180,35 +180,32 @@
 }
 
 .specialty-instagram {
-  display: grid;
-  gap: 16px;
-  max-width: 690px;
+  max-width: 410px;
   margin: 24px auto 0;
+  overflow: hidden;
+  border: 1px solid #dce8f0;
+  border-radius: 12px;
+  background: #fff;
 }
-
-.specialty-instagram .instagram-heading {
-  margin: 0;
+.specialty-instagram iframe {
+  display: block;
+  width: 100%;
+  height: clamp(375px, 105vw, 480px);
+  border: 0;
 }
-
-.specialty-instagram .instagram-post iframe {
-  height: clamp(360px, 100vw, 450px);
+.specialty-instagram a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-top: 1px solid #dce8f0;
+  color: #015bab;
+  font-weight: 600;
+  text-decoration: none;
 }
-
-@media (min-width: 769px) {
-  .specialty-instagram {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
-    align-items: center;
-    gap: 22px;
-  }
-
-  .specialty-instagram .instagram-heading {
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .specialty-instagram .instagram-heading h2 {
-    text-align: left;
-  }
+.specialty-instagram a:hover {
+  background: #eef6fc;
 }
 
 @media (max-width: 768px) {

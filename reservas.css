@@ -92,13 +92,6 @@
   margin-bottom: 4px;
 }
 
-.instagram-showcase {
-  padding: clamp(14px, 3vw, 26px);
-  border: 1px solid #dce8f0;
-  border-radius: 16px;
-  background: linear-gradient(145deg, #f0f7fb, #edf8f7);
-}
-
 .instagram-heading {
   display: flex;
   flex-direction: column;

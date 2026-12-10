@@ -356,39 +356,6 @@
       outline-offset: 2px;
     }
 
-    .directions-summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px 20px;
-      max-width: 600px;
-      margin: 16px auto 0;
-      padding: 14px 16px;
-      border: 1px solid #dce8f0;
-      border-radius: 12px;
-      background: #f0f7fb;
-    }
-    .directions-summary p {
-      margin: 0;
-      color: #234052;
-      font-weight: 600;
-    }
-    .directions-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 8px 15px;
-      border-radius: 9px;
-      background: #015bab;
-      color: #fff;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .directions-button:hover {
-      background: #084879;
-    }
     #instagram {
       max-width: 1120px;
       padding-top: 32px;
@@ -408,8 +375,7 @@
     .instagram-posts .instagram-post {
       scroll-snap-align: start;
     }
-    .instagram-posts:focus-visible,
-    .directions-button:focus-visible {
+    .instagram-posts:focus-visible {
       outline: 2px solid #015bab;
       outline-offset: -2px;
     }
@@ -641,10 +607,6 @@
         <tr><td>Sábado</td><td>09:00 - 17:00 hrs</td></tr>
         <tr><td>Domingo</td><td>10:00 - 13:30 hrs</td></tr>
       </table>
-      <div class="directions-summary">
-        <p>Av. Teniente Cruz 570, local 2, Pudahuel</p>
-        <a class="directions-button" href="https://www.google.com/maps/place/Aegis+Cl%C3%ADnica+Dental+%F0%9F%A6%B7/@-33.4549101,-70.7420724,17z/data=!3m1!4b1!4m6!3m5!1s0x9662c379345f2b41:0x82fd931608201ab5!8m2!3d-33.4549101!4d-70.7394975!16s%2Fg%2F11glwckvkj" target="_blank" rel="noopener">Cómo llegar en Maps</a>
-      </div>
     </section>
 
     <!-- 3. SECCIÓN GALERÍA -->
@@ -674,29 +636,27 @@
     </section>
 
     <section id="instagram" aria-labelledby="instagram-title">
-      <div class="instagram-showcase">
-        <div class="instagram-heading">
-          <div>
-            <span class="instagram-handle">@aegisclinicadental</span>
-            <h2 id="instagram-title">Publicaciones populares</h2>
-          </div>
-          <a class="instagram-follow" href="https://www.instagram.com/aegisclinicadental/" target="_blank" rel="noopener">Seguir a Aegis en Instagram</a>
+      <div class="instagram-heading">
+        <div>
+          <span class="instagram-handle">@aegisclinicadental</span>
+          <h2 id="instagram-title">Publicaciones populares</h2>
         </div>
-        <ul class="instagram-posts" aria-label="Publicaciones de Instagram" tabindex="0">
-          <li class="instagram-post">
-            <iframe src="https://www.instagram.com/p/DXNb1fllpVa/embed/" title="Publicación de Aegis Clínica Dental" loading="lazy"></iframe>
-            <a href="https://www.instagram.com/p/DXNb1fllpVa/?img_index=1" target="_blank" rel="noopener" aria-label="Ver la primera publicación en Instagram">Ver en Instagram <span aria-hidden="true">↗</span></a>
-          </li>
-          <li class="instagram-post">
-            <iframe src="https://www.instagram.com/p/DWfhAJzgOm0/embed/" title="Video de Aegis Clínica Dental" loading="lazy"></iframe>
-            <a href="https://www.instagram.com/p/DWfhAJzgOm0/" target="_blank" rel="noopener" aria-label="Ver la segunda publicación en Instagram">Ver en Instagram <span aria-hidden="true">↗</span></a>
-          </li>
-          <li class="instagram-post">
-            <iframe src="https://www.instagram.com/p/DJ0Wh8yMTiA/embed/" title="Publicación de la clínica en Instagram" loading="lazy"></iframe>
-            <a href="https://www.instagram.com/p/DJ0Wh8yMTiA/" target="_blank" rel="noopener" aria-label="Ver la tercera publicación en Instagram">Ver en Instagram <span aria-hidden="true">↗</span></a>
-          </li>
-        </ul>
+        <a class="instagram-follow" href="https://www.instagram.com/aegisclinicadental/" target="_blank" rel="noopener">Seguir a Aegis en Instagram</a>
       </div>
+      <ul class="instagram-posts" aria-label="Publicaciones de Instagram" tabindex="0">
+        <li class="instagram-post">
+          <iframe src="https://www.instagram.com/p/DXNb1fllpVa/embed/" title="Publicación de Aegis Clínica Dental" loading="lazy"></iframe>
+          <a href="https://www.instagram.com/p/DXNb1fllpVa/?img_index=1" target="_blank" rel="noopener" aria-label="Ver la primera publicación en Instagram">Ver en Instagram <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="instagram-post">
+          <iframe src="https://www.instagram.com/p/DWfhAJzgOm0/embed/" title="Video de Aegis Clínica Dental" loading="lazy"></iframe>
+          <a href="https://www.instagram.com/p/DWfhAJzgOm0/" target="_blank" rel="noopener" aria-label="Ver la segunda publicación en Instagram">Ver en Instagram <span aria-hidden="true">↗</span></a>
+        </li>
+        <li class="instagram-post">
+          <iframe src="https://www.instagram.com/p/DJ0Wh8yMTiA/embed/" title="Publicación de la clínica en Instagram" loading="lazy"></iframe>
+          <a href="https://www.instagram.com/p/DJ0Wh8yMTiA/" target="_blank" rel="noopener" aria-label="Ver la tercera publicación en Instagram">Ver en Instagram <span aria-hidden="true">↗</span></a>
+        </li>
+      </ul>
     </section>
 
     <!-- 4. SECCIÓN UBICACIÓN -->

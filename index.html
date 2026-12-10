@@ -374,8 +374,7 @@
       color: #234052;
       font-weight: 600;
     }
-    .directions-button,
-    .instagram-follow {
+    .directions-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -387,39 +386,13 @@
       font-weight: 600;
       text-decoration: none;
     }
-    .directions-button:hover,
-    .instagram-follow:hover {
+    .directions-button:hover {
       background: #084879;
     }
     #instagram {
       max-width: 1120px;
       padding-top: 32px;
       padding-bottom: 40px;
-    }
-    .instagram-showcase {
-      padding: clamp(16px, 3vw, 28px);
-      border: 1px solid #dce8f0;
-      border-radius: 20px;
-      background: linear-gradient(145deg, #f0f7fb, #edf8f7);
-    }
-    .instagram-heading {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 20px;
-      margin-bottom: 20px;
-    }
-    .instagram-heading h2 {
-      margin: 3px 0 0;
-      color: #283c50;
-      text-align: left;
-      font-size: clamp(1.15rem, 2.8vw, 1.7rem);
-    }
-    .instagram-handle {
-      color: #06766f;
-      font-size: 0.85rem;
-      font-weight: 600;
     }
     .instagram-posts {
       display: grid;
@@ -432,44 +405,11 @@
       margin: 0;
       list-style: none;
     }
-    .instagram-post {
-      display: flex;
-      flex-direction: column;
+    .instagram-posts .instagram-post {
       scroll-snap-align: start;
-      overflow: hidden;
-      border: 1px solid #dce8f0;
-      border-radius: 13px;
-      background: #fff;
     }
-    .instagram-post iframe {
-      display: block;
-      width: 100%;
-      height: 365px;
-      border: 0;
-      background: #fff;
-    }
-    .instagram-post a {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      min-height: 44px;
-      padding: 8px 12px;
-      border-top: 1px solid #dce8f0;
-      color: #015bab;
-      font-size: 0.86rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .instagram-post a:hover {
-      background: #edf8f7;
-    }
-    .instagram-post a span {
-      margin-left: 8px;
-    }
-    .directions-button:focus-visible,
-    .instagram-follow:focus-visible,
-    .instagram-post a:focus-visible,
-    .instagram-posts:focus-visible {
+    .instagram-posts:focus-visible,
+    .directions-button:focus-visible {
       outline: 2px solid #015bab;
       outline-offset: -2px;
     }
@@ -583,7 +523,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="reservas.css?v=2" />
+  <link rel="stylesheet" href="reservas.css?v=3" />
 
   <!-- Schema.org - Datos Estructurados para SEO Local -->
   <script type="application/ld+json">

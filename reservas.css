@@ -92,33 +92,123 @@
   margin-bottom: 4px;
 }
 
-.specialty-instagram {
-  max-width: 410px;
-  margin: 24px auto 0;
+.instagram-showcase {
+  padding: clamp(14px, 3vw, 26px);
+  border: 1px solid #dce8f0;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #f0f7fb, #edf8f7);
+}
+
+.instagram-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.instagram-heading h2 {
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+  color: #015bab;
+  font-size: clamp(1.2rem, 2.8vw, 1.65rem);
+}
+
+.instagram-handle {
+  color: #06766f;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.instagram-follow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 15px;
+  border-radius: 9px;
+  background: #015bab;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.instagram-follow:hover {
+  background: #084879;
+}
+
+.instagram-post {
+  min-width: 0;
   overflow: hidden;
   border: 1px solid #dce8f0;
   border-radius: 12px;
   background: #fff;
 }
-.specialty-instagram iframe {
+
+.instagram-post iframe {
   display: block;
   width: 100%;
-  height: clamp(375px, 105vw, 480px);
+  height: 365px;
   border: 0;
+  background: #fff;
 }
-.specialty-instagram a {
+
+.instagram-post > a {
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   min-height: 44px;
   padding: 8px 12px;
   border-top: 1px solid #dce8f0;
   color: #015bab;
+  font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
 }
-.specialty-instagram a:hover {
-  background: #eef6fc;
+
+.instagram-post > a:hover {
+  background: #edf8f7;
+}
+
+.instagram-follow:focus-visible,
+.instagram-post > a:focus-visible {
+  outline: 2px solid #015bab;
+  outline-offset: -2px;
+}
+
+.specialty-instagram {
+  display: grid;
+  gap: 16px;
+  max-width: 690px;
+  margin: 24px auto 0;
+}
+
+.specialty-instagram .instagram-heading {
+  margin: 0;
+}
+
+.specialty-instagram .instagram-post iframe {
+  height: clamp(360px, 100vw, 450px);
+}
+
+@media (min-width: 769px) {
+  .specialty-instagram {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    align-items: center;
+    gap: 22px;
+  }
+
+  .specialty-instagram .instagram-heading {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .specialty-instagram .instagram-heading h2 {
+    text-align: left;
+  }
 }
 
 @media (max-width: 768px) {
